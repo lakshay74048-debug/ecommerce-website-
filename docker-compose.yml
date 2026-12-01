@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kaira-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: kaira
+      POSTGRES_PASSWORD: kaira_secret_password
+      POSTGRES_DB: kaira_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - kaira_pgdata:/var/lib/postgresql/data
+
+volumes:
+  kaira_pgdata:
