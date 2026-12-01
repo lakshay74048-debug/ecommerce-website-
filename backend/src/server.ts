@@ -10,6 +10,7 @@ import adminRouter from "./routes/admin";
 import miscRouter from "./routes/misc";
 
 const app = express();
+app.set("trust proxy", 1);
 const port = Number(process.env.PORT || 4000);
 
 const allowedOrigins = (

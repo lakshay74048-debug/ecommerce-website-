@@ -6,6 +6,7 @@
     "dev": "tsx watch src/server.ts",
     "build": "prisma generate && tsc",
     "start": "node dist/server.js",
+    "start:prod": "npx prisma db push && npx tsx prisma/seed.ts && node dist/server.js",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:setup": "prisma generate && prisma db push && tsx prisma/seed.ts"
@@ -18,7 +19,9 @@
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
     "jose": "^6.0.10",
+    "prisma": "^6.6.0",
     "razorpay": "^2.9.6",
+    "tsx": "^4.19.3",
     "zod": "^3.24.3"
   },
   "devDependencies": {
@@ -27,8 +30,6 @@
     "@types/cors": "^2.8.17",
     "@types/express": "^5.0.0",
     "@types/node": "^22.14.1",
-    "prisma": "^6.6.0",
-    "tsx": "^4.19.3",
     "typescript": "^5.8.3"
   }
 }
