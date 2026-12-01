@@ -1,38 +1,15 @@
 {
-  "name": "kaira-ecommerce",
+  "name": "kaira-ecommerce-monorepo",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
-    "start": "next start",
-    "lint": "next lint",
-    "db:push": "prisma db push",
-    "db:seed": "npx tsx prisma/seed.ts",
-    "db:setup": "prisma generate && prisma db push && npx tsx prisma/seed.ts"
-  },
-  "dependencies": {
-    "@prisma/client": "^6.6.0",
-    "bcryptjs": "^3.0.2",
-    "clsx": "^2.1.1",
-    "jose": "^6.0.10",
-    "lucide-react": "^0.503.0",
-    "next": "^15.3.1",
-    "razorpay": "^2.9.6",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "tailwind-merge": "^3.2.0",
-    "zod": "^3.24.3"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.4",
-    "@types/bcryptjs": "^2.4.6",
-    "@types/node": "^22.14.1",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "prisma": "^6.6.0",
-    "tailwindcss": "^4.1.4",
-    "tsx": "^4.19.3",
-    "typescript": "^5.8.3"
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "db:setup": "npm --prefix backend run db:setup",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev": "node -e \"const {spawn}=require('child_process'); const opts={stdio:'inherit',shell:true}; spawn('npm',['--prefix','backend','run','dev'],opts); spawn('npm',['--prefix','frontend','run','dev'],opts);\"",
+    "build:backend": "npm --prefix backend run build",
+    "build:frontend": "npm --prefix frontend run build",
+    "build": "npm run build:backend && npm run build:frontend"
   }
 }
